@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy Face-Off has moved</title>
+<link rel="canonical" href="https://fantasyfaceoff.github.io/">
+<style>
+  body { margin: 0; padding: 40px 20px; background: #f5f6ff; color: #191c52; font: 16px/1.5 system-ui, sans-serif; text-align: center; }
+  main { max-width: 420px; margin: 0 auto; }
+  input { box-sizing: border-box; width: 100%; padding: 10px; border: 1px solid #dadef7; border-radius: 8px; text-align: center; font-size: 13px; }
+  button, a.go { display: inline-block; margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 8px; background: #2a2ca8; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fantasy Face-Off has moved</h1>
+  <p>New address: <a id="link" href="https://fantasyfaceoff.github.io/">fantasyfaceoff.github.io</a></p>
+  <section id="keep" hidden>
+    <p><strong id="who"></strong>, copy your save code first. On the new site, open Locker, then Save code, and paste it to get your account back.</p>
+    <input id="code" readonly aria-label="Your save code">
+    <button type="button" id="copy">Copy code</button>
+    <p><a class="go" id="go" href="https://fantasyfaceoff.github.io/#/locker">Go to the new site</a></p>
+  </section>
+</main>
+<script>
+  // Saves stay with the old address, so anyone with an account gets their code here.
+  let secret, name;
+  try {
+    secret = localStorage.getItem("ffo-secret");
+    name = localStorage.getItem("ffo-name");
+  } catch {}
+  if (secret && name) {
+    document.getElementById("who").textContent = name;
+    const box = document.getElementById("code");
+    box.value = secret;
+    document.getElementById("keep").hidden = false;
+    document.getElementById("copy").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(secret);
+        e.target.textContent = "Copied";
+      } catch {
+        box.select();
+      }
+    });
+  } else {
+    location.replace("https://fantasyfaceoff.github.io/" + location.hash);
+  }
+</script>
+</body>
+</html>
